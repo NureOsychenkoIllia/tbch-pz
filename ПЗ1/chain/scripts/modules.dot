@@ -1,0 +1,31 @@
+digraph modules {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", bgcolor="white", nodesep=0.35, ranksep=0.7];
+  node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#4a5568",
+        fontname="DejaVu Sans", fontsize=11, margin="0.14,0.07"];
+  edge [color="#4a5568", arrowsize=0.7, fontname="DejaVu Sans", fontsize=9];
+
+  wallet [label="wallet\nEd25519, адреси"];
+  tx [label="blockchain.Transaction\nканонічне кодування,\nпідпис, ID"];
+  merkle [label="blockchain.Merkle\nкорінь і докази"];
+  block [label="blockchain.Block\nзаголовок, PoW"];
+  mempool [label="blockchain.Mempool\n4 перевірки"];
+  chain [label="blockchain.Chain\nстан, перевірка,\nвибір ланцюга"];
+  srv [label="node.Node\nREST, сусіди,\nмайнінг"];
+  cli [label="chainctl\nконсольний клієнт"];
+  bench [label="bench / attacks\nексперименти"];
+
+  tx -> wallet;
+  block -> tx;
+  block -> merkle;
+  mempool -> tx;
+  mempool -> chain;
+  chain -> block;
+  chain -> mempool;
+  srv -> chain;
+  srv -> mempool;
+  srv -> wallet;
+  cli -> srv;
+  bench -> chain;
+  bench -> srv;
+}

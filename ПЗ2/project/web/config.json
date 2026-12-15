@@ -1,0 +1,11 @@
+{
+  "chainId": 11155111,
+  "rpcUrl": "https://ethereum-sepolia.publicnode.com",
+  "crowdfunding": "0x3FaD3eF3721ae68730d636Ac67b51cdD5B0E027C",
+  "registry": "0xB8B1884E5035BEA8cA4244F581deacF955250309",
+  "token": "0x1Eb75c5aAf986d9E479fb1bd1474B82dd05AfABd",
+  "treasury": "0x8bdEf3ECbe209Da565531AEaF3542Ee52661F6Ea",
+  "accounts": [
+    {"address": "0x8bdEf3ECbe209Da565531AEaF3542Ee52661F6Ea", "label": "Адміністратор / скарбниця"}
+  ]
+}

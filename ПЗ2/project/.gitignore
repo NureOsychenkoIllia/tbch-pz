@@ -1,0 +1,6 @@
+out/
+cache/
+lib/
+.env
+reports/*.info
+web/config.json

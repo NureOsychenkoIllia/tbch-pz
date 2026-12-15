@@ -1,0 +1,51 @@
+'forge clean' running (wd: /home/xelenium/Documents/uni/4/ТБЧ/ПЗ2/project)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /home/xelenium/Documents/uni/4/ТБЧ/ПЗ2/project)
+INFO:Detectors:
+Detector: timestamp
+AuthorRegistry.isAuthor(address) (src/AuthorRegistry.sol#101-103) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _authors[account].active && hasRole(AUTHOR_ROLE,account) (src/AuthorRegistry.sol#102)
+Crowdfunding.stateOf(uint256) (src/Crowdfunding.sol#267-274) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= campaign.deadline (src/Crowdfunding.sol#272)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/AccessControl.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in Crowdfunding.withdraw(uint256) (src/Crowdfunding.sol#178-194):
+	- (ok,None) = address(msg.sender).call{value: net}() (src/Crowdfunding.sol#191)
+Low level call in Crowdfunding.claimRefund(uint256) (src/Crowdfunding.sol#199-209):
+	- (ok,None) = address(msg.sender).call{value: amount}() (src/Crowdfunding.sol#206)
+Low level call in Crowdfunding.withdrawFees() (src/Crowdfunding.sol#229-237):
+	- (ok,None) = address(treasury).call{value: amount}() (src/Crowdfunding.sol#234)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: naming-convention
+Variable Crowdfunding.REGISTRY (src/Crowdfunding.sol#59) is not in mixedCase
+Variable Crowdfunding.REWARD_TOKEN (src/Crowdfunding.sol#60) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+Detector: unindexed-event-address
+Event Pausable.Paused(address) (lib/openzeppelin-contracts/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+Event Pausable.Unpaused(address) (lib/openzeppelin-contracts/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Slither:. analyzed (22 contracts with 102 detectors), 10 result(s) found

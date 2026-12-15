@@ -1,0 +1,23 @@
+digraph states {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", bgcolor="white", nodesep=0.45, ranksep=0.55];
+  node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#4a5568",
+        fontname="DejaVu Sans", fontsize=11, margin="0.16,0.08", width=2.1];
+  edge [color="#4a5568", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+
+  start [shape=circle, label="", width=0.22, style=filled, fillcolor="#1a2233", color="#1a2233"];
+  active [label="Active\nзбір триває"];
+  successful [label="Successful\nціль досягнуто"];
+  failed [label="Failed\nдедлайн минув"];
+  paid [label="Paid\nкошти виплачено"];
+  refunded [label="Внесок повернено\n(стан кампанії Failed)", fillcolor="#f3f4f6"];
+  reward [label="Винагороду видано\n(стан не змінюється)", fillcolor="#f3f4f6"];
+
+  start -> active [label="createCampaign"];
+  active -> successful [label="pledged ≥ goal"];
+  active -> failed [label="now ≥ deadline\nі pledged < goal"];
+  successful -> paid [label="withdraw()\nлише автор"];
+  failed -> refunded [label="claimRefund()\nкожен вкладник"];
+  successful -> reward [label="claimReward()\nодин раз"];
+  paid -> reward [label="claimReward()\nодин раз", style=dashed];
+}

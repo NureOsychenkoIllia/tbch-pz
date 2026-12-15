@@ -1,0 +1,24 @@
+digraph contracts {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", bgcolor="white", nodesep=0.45, ranksep=0.7];
+  node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#4a5568",
+        fontname="DejaVu Sans", fontsize=10, margin="0.16,0.08"];
+  edge [color="#4a5568", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+
+  actor [shape=oval, fillcolor="#fff", label="Користувач\n(автор або вкладник)"];
+  admin [shape=oval, fillcolor="#fff", label="Адміністратор /\nскарбниця"];
+
+  funding [label="Crowdfunding\nкампанії, внески, виплати,\nповернення, пауза", fillcolor="#dfe8ff"];
+  registry [label="AuthorRegistry\nпрофілі авторів,\nролі VERIFIER / AUTHOR"];
+  token [label="RewardToken\nERC-20 CFR,\nMINTER_ROLE"];
+  oz [label="OpenZeppelin\nAccessControl, Pausable,\nReentrancyGuard, ERC20", fillcolor="#f3f4f6"];
+
+  actor -> funding [label="createCampaign,\ncontribute,\nwithdraw, claimRefund"];
+  admin -> funding [label="setFeeBps,\nsetTreasury, pause"];
+  admin -> registry [label="registerAuthor,\nrevokeAuthor"];
+  funding -> registry [label="isAuthor()"];
+  funding -> token [label="mint()"];
+  funding -> oz [style=dashed, label="успадкування"];
+  registry -> oz [style=dashed];
+  token -> oz [style=dashed];
+}

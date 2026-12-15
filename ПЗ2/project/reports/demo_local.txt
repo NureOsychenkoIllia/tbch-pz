@@ -1,0 +1,34 @@
+== deployed contracts ==
+registry     0x8A791620dd6260079BF849Dc5567aDC3F2FdC318
+crowdfunding 0x610178dA211FEF7D417bC0e6FeD39F05609AD788
+token        0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6
+
+== register authors (verifier 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) ==
+authors: 2
+
+== campaign 0: goal 10 ether, 7 days ==
+== campaign 1: goal 5 ether, 3 days (will succeed) ==
+== campaign 2: goal 100 ether, 1 hour (will fail) ==
+
+== time passes: one hour later ==
+states: campaign0=1 campaign1=2 campaign2=3
+
+== author withdraws successful campaign 1 ==
+author balance: 10011698928515985129753 wei
+pending platform fees: 125000000000000000 [1.25e17] wei
+
+== contributor claims reward tokens for campaign 1 ==
+contributor token balance: 500000000000000000000 [5e20]
+
+== contributor claims refund for failed campaign 2 ==
+contributor balance: 9979999286598216343694 wei
+
+== treasury withdraws fees ==
+treasury balance: 10000240869572671615407 wei
+
+== final state ==
+campaign 0: (10000000000000000000 [1e19], 6000000000000000000 [6e18], 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 1793543532 [1.793e9], false, 1792938732 [1.792e9])
+campaign 1: (5000000000000000000 [5e18], 5000000000000000000 [5e18], 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 1793197932 [1.793e9], true, 1792938732 [1.792e9])
+campaign 2: (100000000000000000000 [1e20], 1000000000000000000 [1e18], 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 1792942333 [1.792e9], false, 1792938733 [1.792e9])
+
+token supply: 500000000000000000000 [5e20]

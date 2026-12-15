@@ -1,0 +1,8 @@
+d   runs   mean, ms   std, ms        mean attempts
+2   20     0.107      0.171          281         
+3   20     0.893      0.784          2782        
+4   20     22.393     22.106         94192       
+5   20     266.608    186.013        1150500     
+
+estimated hash rate: 3859605 hashes/s
+CSV written to results/mining.csv

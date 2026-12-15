@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Краудфандинг · dApp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>Краудфандинг</h1>
+        <p class="muted">Смарт-контракти · локальна мережа</p>
+      </div>
+    </div>
+    <div class="wallet">
+      <span id="network" class="badge badge-muted">мережа…</span>
+      <select id="account-select" class="select hidden" aria-label="Обліковий запис"></select>
+      <button id="connect" class="btn btn-primary">Підключити гаманець</button>
+      <span id="account" class="account hidden"></span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><span id="stat-campaigns">—</span><label>кампаній</label></div>
+      <div class="stat"><span id="stat-active">—</span><label>активних</label></div>
+      <div class="stat"><span id="stat-raised">—</span><label>залучено, ETH</label></div>
+      <div class="stat"><span id="stat-tokens">—</span><label>токенів CFR</label></div>
+    </section>
+
+    <section class="layout">
+      <div class="main-col">
+        <div class="panel hidden" id="create-panel">
+          <div class="panel-head">
+            <h2>Нова кампанія</h2>
+            <span class="muted">доступно авторам</span>
+          </div>
+          <form id="create-form" class="grid-form">
+            <label>Ціль, ETH<input id="goal" type="number" min="0.0001" step="any" value="5" required></label>
+            <label>Тривалість, днів<input id="duration" type="number" min="1" max="365" value="7" required></label>
+            <label class="wide">Опис або посилання<input id="metadata" type="text" placeholder="ipfs://…" value="ipfs://demo-campaign" required></label>
+            <button class="btn btn-primary" type="submit">Створити</button>
+          </form>
+        </div>
+
+        <div class="panel-head campaigns-head">
+          <h2>Кампанії</h2>
+          <button id="refresh" class="btn btn-ghost">Оновити</button>
+        </div>
+        <div id="campaigns" class="campaigns">
+          <div class="empty">Підключіть гаманець, щоб побачити кампанії…</div>
+        </div>
+      </div>
+
+      <aside class="side-col">
+        <div class="panel hidden" id="admin-panel">
+          <div class="panel-head"><h2>Адміністрування</h2><span id="admin-role" class="badge badge-muted"></span></div>
+          <form id="author-form" class="grid-form hidden">
+            <label class="wide">Адреса автора<input id="author-address" type="text" placeholder="0x…" required></label>
+            <label class="wide">Ім'я<input id="author-name" type="text" placeholder="Ім'я автора" required></label>
+            <button class="btn" type="submit">Зареєструвати автора</button>
+          </form>
+          <div class="row">
+            <button id="pause" class="btn btn-ghost">Зупинити</button>
+            <button id="unpause" class="btn btn-ghost">Відновити</button>
+          </div>
+          <form id="fee-form" class="grid-form">
+            <label>Комісія, %<input id="fee" type="number" min="0" max="10" step="0.1" value="2.5"></label>
+            <button class="btn" type="submit">Змінити</button>
+          </form>
+          <p class="muted small">Скарбниця: <span id="treasury">—</span></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Журнал подій</h2></div>
+          <div id="events" class="events"><div class="empty">подій ще немає</div></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Закрити">×</button>
+      <h2 id="modal-title">Кампанія</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
