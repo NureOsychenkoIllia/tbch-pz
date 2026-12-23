@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pz2-contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "ПЗ2/project"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install Solidity dependencies
+        run: forge install --no-git --shallow foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts
+      - name: Test with fuzz and invariants
+        run: forge test
+      - name: Coverage
+        run: forge coverage --report summary --exclude-tests
+      - name: Static analysis
+        run: |
+          pip install slither-analyzer
+          slither . --compile-force-framework foundry --filter-paths "vulnerable|baseline|test|script"
+
+  pz1-chain:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "ПЗ1/chain"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Test
+        run: go test ./... -count=1

@@ -30,7 +30,7 @@ python3 -m http.server 8000        # інтерфейс: /web/index.html
 ## Перевірки
 
 ```sh
-forge test                          # 88 тестів
+forge test                          # 89 тестів, 5 інваріантів і 2 фазні
 forge coverage --report summary     # Crowdfunding: 100 % рядків, 97 % гілок
 forge test --gas-report
 slither . --compile-force-framework foundry \

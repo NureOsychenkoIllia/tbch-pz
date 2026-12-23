@@ -27,8 +27,13 @@ echo "token        $TOKEN"
 echo
 
 echo "== register authors (verifier $A0) =="
-send "$REG" "registerAuthor(address,string,string)" "$A1" "Олена Автор" "ipfs://demo-author" --from "$A0"
-send "$REG" "registerAuthor(address,string,string)" "$A0" "Платформа" "ipfs://platform" --from "$A0"
+is_author() { [ "$(call "$REG" 'isAuthor(address)(bool)' "$1" | tr -d ' \n')" = "true" ]; }
+if ! is_author "$A1"; then
+  send "$REG" "registerAuthor(address,string,string)" "$A1" "Олена Автор" "ipfs://demo-author" --from "$A0"
+fi
+if ! is_author "$A0"; then
+  send "$REG" "registerAuthor(address,string,string)" "$A0" "Платформа" "ipfs://platform" --from "$A0"
+fi
 echo "authors: $(call "$REG" 'authorsCount()(uint256)')"
 echo
 
