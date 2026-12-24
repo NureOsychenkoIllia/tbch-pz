@@ -6,7 +6,7 @@ digraph contracts {
   edge [color="#4a5568", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
 
   actor [shape=oval, fillcolor="#fff", label="Користувач\n(автор або вкладник)"];
-  admin [shape=oval, fillcolor="#fff", label="Адміністратор /\nскарбниця"];
+  admin [shape=oval, fillcolor="#fff", label="Адміністратор /\nверифікатор / скарбниця"];
 
   funding [label="Crowdfunding\nкампанії, внески, виплати,\nповернення, пауза", fillcolor="#dfe8ff"];
   registry [label="AuthorRegistry\nпрофілі авторів,\nролі VERIFIER / AUTHOR"];

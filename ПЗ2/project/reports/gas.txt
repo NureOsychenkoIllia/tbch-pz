@@ -1,20 +1,76 @@
 No files changed, compilation skipped
 
-Ran 5 tests for test/CrowdfundingNegative.t.sol:TransferFailureTest
-[PASS] testContributeRejectsPledgedOverflow() (gas: 268428)
-[PASS] testContributeRejectsValueAboveUint128() (gas: 202264)
-[PASS] testRefundRevertsWhenContributorRejectsEther() (gas: 274007)
-[PASS] testWithdrawFeesRevertsWhenTreasuryRejectsEther() (gas: 370466)
-[PASS] testWithdrawRevertsWhenAuthorRejectsEther() (gas: 296201)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.26ms (540.97µs CPU time)
-
 Ran 5 tests for test/RewardToken.t.sol:RewardTokenTest
 [PASS] testAdminCanMintThroughRole() (gas: 154254)
 [PASS] testConstructorRejectsZeroAdmin() (gas: 3747)
 [PASS] testMetadata() (gas: 31366)
 [PASS] testMintToZeroAddressReverts() (gas: 92662)
 [PASS] testMintWithoutRoleReverts() (gas: 40850)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.26ms (421.98µs CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 977.89µs (392.52µs CPU time)
+
+Ran 3 tests for test/Reentrancy.t.sol:ReentrancyTest
+[PASS] testFixedContractRefundStillWorksForHonestUser() (gas: 257130)
+[PASS] testFixedContractRejectsReentrancy() (gas: 379308)
+[PASS] testVulnerableContractIsDrained() (gas: 380138)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.18ms (512.60µs CPU time)
+
+Ran 4 tests for test/GasComparison.t.sol:GasComparisonTest
+[PASS] testDeploymentGas() (gas: 28709)
+Logs:
+  deploy RewardToken 5570
+  deploy AuthorRegistry 5589
+  deploy Crowdfunding 7985
+
+[PASS] testGasContribute() (gas: 489212)
+Logs:
+  contribute optimized: 68197
+  contribute baseline:  78058
+
+[PASS] testGasCreateCampaign() (gas: 342811)
+Logs:
+  createCampaign optimized: 152810
+  createCampaign baseline:  177927
+
+[PASS] testGasWithdraw() (gas: 641932)
+Logs:
+  withdraw optimized: 70366
+  withdraw baseline:  87112
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.32ms (613.34µs CPU time)
+
+Ran 5 tests for test/CrowdfundingNegative.t.sol:TransferFailureTest
+[PASS] testContributeRejectsPledgedOverflow() (gas: 268428)
+[PASS] testContributeRejectsValueAboveUint128() (gas: 202264)
+[PASS] testRefundRevertsWhenContributorRejectsEther() (gas: 274007)
+[PASS] testWithdrawFeesRevertsWhenTreasuryRejectsEther() (gas: 370466)
+[PASS] testWithdrawRevertsWhenAuthorRejectsEther() (gas: 296201)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 8.14ms (884.07µs CPU time)
+
+Ran 17 tests for test/Crowdfunding.t.sol:CrowdfundingTest
+[PASS] testCampaignFailsAfterDeadline() (gas: 231881)
+[PASS] testClaimRewardAfterSuccess() (gas: 351300)
+[PASS] testClaimRewardStillWorksAfterWithdrawal() (gas: 404612)
+[PASS] testContribute() (gas: 273681)
+[PASS] testCreateCampaign() (gas: 207039)
+[PASS] testFeeRoundsDownForTinyAmounts() (gas: 279244)
+[PASS] testFuzzContributionKeepsPledged(uint96) (runs: 256, μ: 246904, ~: 246774)
+[PASS] testFuzzFeeNeverExceedsCap(uint16) (runs: 256, μ: 353916, ~: 355246)
+Logs:
+  newFee 3
+  before 0
+  balance 9997000000000000000
+  fee 3000000000000000
+
+[PASS] testPaginationOfCampaigns() (gas: 477284)
+[PASS] testPauseBlocksMoneyFunctions() (gas: 342576)
+[PASS] testRefundAfterFailure() (gas: 268354)
+[PASS] testSetFeeBps() (gas: 45569)
+[PASS] testSetTreasury() (gas: 49862)
+[PASS] testSeveralContributorsReachGoal() (gas: 319097)
+[PASS] testTwoContributorsRefund() (gas: 364331)
+[PASS] testWithdrawFees() (gas: 329905)
+[PASS] testWithdrawTransfersNetAndAccruesFee() (gas: 323108)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 8.17ms (14.79ms CPU time)
 
 Ran 15 tests for test/AuthorRegistry.t.sol:AuthorRegistryTest
 [PASS] testConstructorRejectsZeroAdmin() (gas: 3878)
@@ -32,57 +88,7 @@ Ran 15 tests for test/AuthorRegistry.t.sol:AuthorRegistryTest
 [PASS] testUpdateAuthor() (gas: 73422)
 [PASS] testUpdateUnknownAuthorReverts() (gas: 41234)
 [PASS] testUpdateWithEmptyNameReverts() (gas: 40669)
-Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 1.26ms (1.26ms CPU time)
-
-Ran 3 tests for test/GasComparison.t.sol:GasComparisonTest
-[PASS] testGasContribute() (gas: 489190)
-Logs:
-  contribute optimized: 68197
-  contribute baseline:  78058
-
-[PASS] testGasCreateCampaign() (gas: 342877)
-Logs:
-  createCampaign optimized: 152810
-  createCampaign baseline:  177927
-
-[PASS] testGasWithdraw() (gas: 641910)
-Logs:
-  withdraw optimized: 70366
-  withdraw baseline:  87112
-
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.29ms (489.04µs CPU time)
-
-Ran 3 tests for test/Reentrancy.t.sol:ReentrancyTest
-[PASS] testFixedContractRefundStillWorksForHonestUser() (gas: 257130)
-[PASS] testFixedContractRejectsReentrancy() (gas: 379308)
-[PASS] testVulnerableContractIsDrained() (gas: 380138)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 8.32ms (557.92µs CPU time)
-
-Ran 17 tests for test/Crowdfunding.t.sol:CrowdfundingTest
-[PASS] testCampaignFailsAfterDeadline() (gas: 231881)
-[PASS] testClaimRewardAfterSuccess() (gas: 351300)
-[PASS] testClaimRewardStillWorksAfterWithdrawal() (gas: 404612)
-[PASS] testContribute() (gas: 273681)
-[PASS] testCreateCampaign() (gas: 207039)
-[PASS] testFeeRoundsDownForTinyAmounts() (gas: 279244)
-[PASS] testFuzzContributionKeepsPledged(uint96) (runs: 256, μ: 246913, ~: 246774)
-[PASS] testFuzzFeeNeverExceedsCap(uint16) (runs: 256, μ: 352996, ~: 355246)
-Logs:
-  newFee 399
-  before 0
-  balance 9601000000000000000
-  fee 399000000000000000
-
-[PASS] testPaginationOfCampaigns() (gas: 477284)
-[PASS] testPauseBlocksMoneyFunctions() (gas: 342576)
-[PASS] testRefundAfterFailure() (gas: 268354)
-[PASS] testSetFeeBps() (gas: 45569)
-[PASS] testSetTreasury() (gas: 49862)
-[PASS] testSeveralContributorsReachGoal() (gas: 319097)
-[PASS] testTwoContributorsRefund() (gas: 364331)
-[PASS] testWithdrawFees() (gas: 329905)
-[PASS] testWithdrawTransfersNetAndAccruesFee() (gas: 323108)
-Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 8.32ms (15.03ms CPU time)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 8.18ms (1.77ms CPU time)
 
 Ran 39 tests for test/CrowdfundingNegative.t.sol:CrowdfundingNegativeTest
 [PASS] testConstructorRejectsHighFee() (gas: 12879)
@@ -124,7 +130,39 @@ Ran 39 tests for test/CrowdfundingNegative.t.sol:CrowdfundingNegativeTest
 [PASS] testWithdrawFeesWhenEmptyReverts() (gas: 41356)
 [PASS] testWithdrawTwiceReverts() (gas: 326854)
 [PASS] testWithdrawUnknownCampaignReverts() (gas: 41964)
-Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU time)
+Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.19ms (2.94ms CPU time)
+
+Ran 1 test for test/Invariant.t.sol:InvariantTest
+[PASS]
+InvariantTest invariants:
+[PASS] invariant_balanceMatchesLedger
+[PASS] invariant_contributionsMatchLedger
+[PASS] invariant_pendingFeesCoveredByBalance
+[PASS] invariant_rewardOnlyAfterSuccess
+[PASS] invariant_stateMatchesData
+ InvariantTest invariants (runs: 64, calls: 2048, reverts: 0)
+
+╭----------------+--------------+-------+---------+----------╮
+| Contract       | Selector     | Calls | Reverts | Discards |
++============================================================+
+| FundingHandler | claimReward  | 242   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | contribute   | 262   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | create       | 277   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | refund       | 244   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | setFee       | 277   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | warp         | 226   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | withdraw     | 235   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| FundingHandler | withdrawFees | 285   | 0       | 0        |
+╰----------------+--------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 293.54ms (291.56ms CPU time)
 
 ╭------------------------------------------------+-----------------+--------+--------+--------+---------╮
 | src/AuthorRegistry.sol:AuthorRegistry Contract |                 |        |        |        |         |
@@ -139,7 +177,7 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
 | AUTHOR_ROLE                                    |             268 |    268 |    268 |    268 |       2 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
-| VERIFIER_ROLE                                  |             311 |    311 |    311 |    311 |      88 |
+| VERIFIER_ROLE                                  |             311 |    311 |    311 |    311 |      90 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
 | authorsCount                                   |            2336 |   2336 |   2336 |   2336 |       3 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
@@ -147,13 +185,13 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
 | getAuthors                                     |            2506 |  11297 |   8625 |  25434 |       4 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
-| grantRole                                      |           51494 |  51494 |  51494 |  51494 |      87 |
+| grantRole                                      |           51494 |  51494 |  51494 |  51494 |      89 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
 | hasRole                                        |            2670 |   2670 |   2670 |   2670 |       2 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
-| isAuthor                                       |            2622 |   4931 |   4952 |   4952 |     568 |
+| isAuthor                                       |            2622 |   4938 |   4952 |   4952 |     848 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
-| registerAuthor                                 |           25542 | 180681 | 188753 | 188753 |     100 |
+| registerAuthor                                 |           25542 | 180837 | 188753 | 188753 |     102 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
 | revokeAuthor                                   |           26567 |  31089 |  33351 |  33351 |       3 |
 |------------------------------------------------+-----------------+--------+--------+--------+---------|
@@ -179,19 +217,19 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | REWARD_TOKEN                               |             282 |    282 |    282 |    282 |       1 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| campaignCount                              |            2384 |   2384 |   2384 |   2384 |       1 |
+| campaignCount                              |            2384 |   2384 |   2384 |   2384 |     997 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | campaignMetadata                           |            2552 |   4041 |   4041 |   5531 |       2 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| claimRefund                                |           30912 |  39714 |  42141 |  48148 |      11 |
+| claimRefund                                |           30912 |  36136 |  35660 |  48148 |      77 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| claimReward                                |           35757 |  68908 |  40098 | 111678 |       7 |
+| claimReward                                |           35709 |  41834 |  35769 | 111690 |     203 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| contribute                                 |           28667 |  60569 |  60909 |  60909 |     554 |
+| contribute                                 |           28667 |  57989 |  60909 |  60921 |     773 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| contributionOf                             |            2592 |   4835 |   4844 |   4844 |     261 |
+| contributionOf                             |            2592 |   4839 |   4844 |   4844 |     466 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| createCampaign                             |           28100 | 144169 | 145472 | 145544 |     560 |
+| createCampaign                             |           28100 | 140202 | 145472 | 145544 |     840 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | feeBps                                     |            2441 |   2441 |   2441 |   2441 |       1 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
@@ -203,11 +241,11 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | pause                                      |           23784 |  35435 |  35435 |  47087 |       2 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| pendingFees                                |            2362 |   2362 |   2362 |   2362 |     260 |
+| pendingFees                                |            2362 |   2362 |   2362 |   2362 |     547 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | rewardPreview                              |            2591 |   3797 |   3797 |   5003 |       2 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| setFeeBps                                  |           23990 |  30291 |  30370 |  30382 |     260 |
+| setFeeBps                                  |           23990 |  30299 |  30370 |  30382 |     546 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | setTreasury                                |           24078 |  27543 |  27606 |  30884 |       4 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
@@ -217,9 +255,9 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
 | unpause                                    |           23762 |  24453 |  24453 |  25145 |       2 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| withdraw                                   |           31025 |  66694 |  69787 |  70712 |     270 |
+| withdraw                                   |           31025 |  56375 |  69787 |  70712 |     460 |
 |--------------------------------------------+-----------------+--------+--------+--------+---------|
-| withdrawFees                               |           28582 |  33747 |  32674 |  41059 |       4 |
+| withdrawFees                               |           28582 |  34474 |  34668 |  41059 |      19 |
 ╰--------------------------------------------+-----------------+--------+--------+--------+---------╯
 
 ╭------------------------------------------+-----------------+-------+--------+-------+---------╮
@@ -233,11 +271,11 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 |------------------------------------------+-----------------+-------+--------+-------+---------|
 | Function Name                            | Min             | Avg   | Median | Max   | # Calls |
 |------------------------------------------+-----------------+-------+--------+-------+---------|
-| MINTER_ROLE                              |             260 |   260 |    260 |   260 |      90 |
+| MINTER_ROLE                              |             260 |   260 |    260 |   260 |      92 |
 |------------------------------------------+-----------------+-------+--------+-------+---------|
 | balanceOf                                |            2582 |  2582 |   2582 |  2582 |       3 |
 |------------------------------------------+-----------------+-------+--------+-------+---------|
-| grantRole                                |           51512 | 51512 |  51512 | 51512 |      89 |
+| grantRole                                |           51512 | 51512 |  51512 | 51512 |      91 |
 |------------------------------------------+-----------------+-------+--------+-------+---------|
 | mint                                     |           24133 | 39791 |  24383 | 70857 |       3 |
 |------------------------------------------+-----------------+-------+--------+-------+---------|
@@ -318,5 +356,37 @@ Suite result: ok. 39 passed; 0 failed; 0 skipped; finished in 8.33ms (2.46ms CPU
 | createCampaign                                                            |           92438 | 92438 |  92438 | 92438 |       1 |
 ╰---------------------------------------------------------------------------+-----------------+-------+--------+-------+---------╯
 
+╭----------------------------------------------+-----------------+--------+--------+--------+---------╮
+| test/Invariant.t.sol:FundingHandler Contract |                 |        |        |        |         |
++=====================================================================================================+
+| Deployment Cost                              | Deployment Size |        |        |        |         |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                      1961217 |            9304 |        |        |        |         |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                              |                 |        |        |        |         |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                | Min             | Avg    | Median | Max    | # Calls |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| claimReward                                  |            5553 |  43633 |  48000 | 124064 |     245 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| contribute                                   |            5701 |  78271 |  74385 | 125699 |     266 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| create                                       |          136147 | 141222 | 137539 | 154653 |     280 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| ethIn                                        |            2362 |   2362 |   2362 |   2362 |       1 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| ethOut                                       |            2338 |   2338 |   2338 |   2338 |       1 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| refund                                       |            5597 |  24270 |  14425 |  90102 |     246 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| setFee                                       |           33875 |  36916 |  36687 |  37372 |     286 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| warp                                         |            3529 |   3779 |   3529 |   4214 |     232 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| withdraw                                     |            5596 |  45543 |  48223 | 104637 |     239 |
+|----------------------------------------------+-----------------+--------+--------+--------+---------|
+| withdrawFees                                 |            5439 |   7835 |   5439 |  51283 |     287 |
+╰----------------------------------------------+-----------------+--------+--------+--------+---------╯
 
-Ran 7 test suites in 52.91ms (30.03ms CPU time): 87 tests passed, 0 failed, 0 skipped (87 total tests)
+
+Ran 8 test suites in 303.97ms (329.69ms CPU time): 89 tests passed, 0 failed, 0 skipped (89 total tests)
